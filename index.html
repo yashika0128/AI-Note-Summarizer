@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Note Summarizer &amp; Auto-Tagger</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>AI Note Summarizer</h1>
+      <p class="subtitle">Paste messy notes, get a clean summary, tags, and a next step.</p>
+    </header>
+
+    <section class="panel">
+      <label class="field-label" for="notes-input">Your notes</label>
+      <textarea
+        id="notes-input"
+        placeholder="Paste messy text or study notes here..."
+        rows="9"
+      ></textarea>
+
+      <div class="actions">
+        <button id="summarize-btn" class="btn btn-primary" type="button">Summarize</button>
+        <button id="upload-btn" class="btn btn-secondary" type="button">Upload PDF</button>
+        <!-- Hidden native input: only real .pdf files pass its accept filter,
+             and the label doubles as a clear click target for the upload button -->
+        <input
+          type="file"
+          id="pdf-input"
+          accept="application/pdf,.pdf"
+          hidden
+        />
+        <button id="download-btn" class="btn btn-secondary" type="button" hidden>
+          Download as Markdown
+        </button>
+      </div>
+
+      <!-- Shows the chosen PDF name with a remove (x) button -->
+      <div id="file-badge" class="file-badge" hidden>
+        <span id="file-name"></span>
+        <button id="remove-file-btn" class="remove-file" type="button" aria-label="Remove selected PDF">&times;</button>
+      </div>
+
+      <!-- Single feedback line: shows a spinner while loading, errors on failure -->
+      <p id="status" class="status" role="status" hidden></p>
+    </section>
+
+    <!-- Result section: filled in entirely via DOM manipulation in script.js -->
+    <section id="result-panel" class="panel result" hidden>
+      <h2>Summary</h2>
+      <ul id="summary-list" class="summary-list"></ul>
+
+      <h2>Key concepts</h2>
+      <div id="tags-list" class="tags"></div>
+
+      <h2>Suggested action</h2>
+      <p id="action-item" class="action-item"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
